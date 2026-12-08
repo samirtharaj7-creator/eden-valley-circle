@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eden Valley Institute of Wellness — The Circle</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/circle/valley.jpg">
+<style>
+/* Brand colours (2026 refinement): Eden Green #698653, Leaf Green #91AB7D, Valley Blue #6E9FA8, Sunrise Gold #E6BC65.
+   Display: League Gothic (a 1903 poster face, approved in the Figma comp). Text: the reader's own system face. */
+:root{--eden:#698653;--leaf:#91AB7D;--blue:#6E9FA8;--gold:#E6BC65;--gold-dk:#4F3A0E;
+ --pine:#26371F;--pine-2:#1A2615;--cream:#F3EEE1;--paper:#FFFFFF;--ink:#26371F;--mute:#4D5847;
+ --on-pine:#F3F1E8;--on-pine-mute:#C9D2BF;
+ --display:"League Gothic","SF Pro Display Condensed","Arial Narrow",Impact,sans-serif;
+ --sans:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
+ --wrap:min(1200px,calc(100% - 48px));
+ --bloom:cubic-bezier(.34,-.01,.14,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:var(--wrap);margin-inline:auto}
+.display{font-family:var(--display);font-weight:400;line-height:.88;letter-spacing:.005em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:15px 26px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .25s,background-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.gold{background:var(--gold);color:var(--pine)}
+.btn.pine{background:var(--pine);color:var(--on-pine)}
+.link{font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+
+/* ---------- HERO: a pinned scroll story ---------- */
+.story-hero{position:relative;height:1250vh;background:var(--cream)}
+.stage{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
+.nav{position:absolute;inset:0 0 auto;z-index:6;height:84px}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:36px}
+.logo{position:relative;width:196px;height:35px;flex:none}
+.logo img{position:absolute;inset:0;height:35px;width:auto;transition:opacity .6s}
+.logo .dark{opacity:0}
+.links{display:flex;gap:34px;margin-left:auto;list-style:none}
+.links a{text-decoration:none;font-weight:600;font-size:16px;color:var(--on-pine);transition:color .6s}
+.nav .btn{white-space:nowrap;padding:11px 22px;font-size:15px;background:var(--on-pine);color:var(--pine);transition:background-color .6s,color .6s,transform .25s}
+.stage.lifted .logo .light{opacity:0}.stage.lifted .logo .dark{opacity:1}
+.stage.lifted .links a{color:var(--pine)}
+.stage.lifted .nav .btn{background:var(--pine);color:var(--on-pine)}
+
+.panel{position:absolute;inset:0;z-index:1;background:var(--pine);will-change:transform}
+.ridges{position:absolute;left:0;right:0;bottom:0;height:24%;pointer-events:none}
+.ridges svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.hero-inner{position:relative;height:100%;display:grid;grid-template-columns:1fr 1fr;padding-top:118px}
+.stats{list-style:none;display:grid;gap:12px;align-content:start;font-size:15px;color:var(--on-pine-mute)}
+.stats li{display:flex;gap:10px;align-items:center}
+.stats li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.stats b{color:var(--on-pine)}
+.copy{align-self:start;padding-left:8px}
+.copy h1{font-size:clamp(64px,min(8.5vw,13.4vh),124px);color:var(--on-pine)}
+.copy h1 span{display:block}
+.copy h1 .l3{color:var(--leaf)}.copy h1 .l4{color:var(--gold)}
+.copy p{margin:22px 0 26px;max-width:470px;font-size:19px;line-height:1.5;color:#DCE3D3}
+
+.cards{position:absolute;inset:0;z-index:3;pointer-events:none}
+.card{position:absolute;left:0;top:0;width:300px;height:400px;padding:8px;border-radius:22px;background:var(--paper);
+ box-shadow:0 18px 36px -8px rgba(0,0,0,.3);transform-origin:50% 50%;will-change:transform}
+.card img{width:100%;height:100%;object-fit:cover;border-radius:15px}
+
+/* chapter captions beside the ring */
+.chapters{position:absolute;z-index:4;left:max(24px,calc((100% - 1200px)/2));top:calc(50% + 30px);transform:translateY(-50%);width:min(400px,32vw);display:grid;pointer-events:none}
+.chap{grid-area:1/1;align-self:center;width:100%;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s var(--bloom)}
+.chap.on{opacity:1;transform:none;pointer-events:auto}
+.chap h2{font-size:clamp(56px,6.4vw,92px);color:var(--pine)}
+.chap h2 .b{color:var(--eden)}
+.chap p{font-size:18px;line-height:1.5;color:var(--mute);margin:16px 0 18px}
+.chap .link{font-size:16px;color:var(--pine)}
+.chap .items{list-style:none;display:grid;gap:10px;margin-top:4px}
+.chap .items li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;color:rgba(38,55,31,.38);transition:color .35s}
+.chap .items li::before{content:"";width:22px;height:3px;border-radius:2px;background:currentColor;transition:width .35s,background-color .35s}
+.chap .items li.seen{color:var(--mute)}
+.chap .items li.now{color:var(--pine)}.chap .items li.now::before{width:44px;background:var(--gold)}
+.card .tag{position:absolute;left:18px;bottom:18px;padding:8px 14px;border-radius:999px;background:var(--pine);color:var(--on-pine);font-weight:700;font-size:17px;opacity:0;transition:opacity .3s}
+.card.spot .tag{opacity:1}
+
+.dots{position:absolute;z-index:4;left:max(24px,calc((100% - 1200px)/2));bottom:34px;display:flex;gap:10px;list-style:none;opacity:0;transition:opacity .5s}
+.stage.lifted .dots{opacity:1}
+.dots li{width:34px;height:4px;border-radius:2px;background:rgba(38,55,31,.18);overflow:hidden}
+.dots li i{display:block;height:100%;width:100%;background:var(--eden);transform-origin:left;transform:scaleX(0)}
+.centre{position:absolute;z-index:2;left:0;top:0;transform:translate(-50%,-50%) scale(var(--k,1));text-align:center;opacity:0;pointer-events:none;width:240px}
+.centre strong{display:block;font-size:150px;color:var(--pine)}
+.centre span{display:block;font-family:var(--display);font-size:36px;letter-spacing:.04em;color:var(--eden);margin-top:4px}
+.centre small{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.hint{position:absolute;z-index:4;bottom:30px;left:max(24px,calc((100% - 1200px)/2));font-weight:700;font-size:15px;color:var(--mute);display:flex;gap:8px;align-items:center;transition:opacity .4s}
+.hint .arr{display:inline-block;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.stage.lifted .hint{opacity:0}
+
+/* ---------- SECTIONS ---------- */
+section{position:relative}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.head h2{font-size:clamp(76px,10.4vw,150px)}
+.head p{font-size:22px;line-height:1.5;color:var(--mute);max-width:500px;padding-top:36px}
+.head p+.link{display:inline-block;margin-top:22px}
+.headcopy .link{display:inline-block;margin-top:22px}
+
+.stay{padding:100px 0 110px}
+.stay h2 .b{color:var(--eden)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:70px}
+.pcard{position:relative;aspect-ratio:290/390;padding:8px;background:var(--paper);border-radius:22px;box-shadow:0 18px 36px -10px rgba(0,0,0,.22);transition:transform .5s var(--bloom)}
+.pcard:nth-child(1){transform:rotate(-4deg)}.pcard:nth-child(2){transform:rotate(3deg) translateY(24px)}.pcard:nth-child(3){transform:rotate(-2.5deg)}.pcard:nth-child(4){transform:rotate(3.5deg) translateY(24px)}
+.pcard:hover{transform:rotate(0) translateY(-10px) scale(1.03)}
+.pcard img{width:100%;height:100%;object-fit:cover;border-radius:15px}
+.pcard figcaption{position:absolute;inset:auto 8px 8px;padding:80px 20px 20px;border-radius:0 0 15px 15px;background:linear-gradient(transparent,rgba(23,33,18,.9));color:#fff}
+.pcard h3{font-family:var(--display);font-weight:400;font-size:40px;line-height:.95;text-transform:uppercase}
+.pcard figcaption p{font-size:16px;font-weight:600;color:#E8EDE1;margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:84px;list-style:none}
+.tiles li{border-radius:22px;padding:28px 28px 30px}
+.tiles h3{font-family:var(--display);font-weight:400;font-size:42px;line-height:.95;text-transform:uppercase}
+.tiles p{font-size:17px;font-weight:600;margin-top:6px}
+.t1{background:var(--pine);color:var(--on-pine)}.t1 p{color:var(--gold)}
+.t2{background:var(--gold);color:var(--pine)}
+.t3{background:#2f5961;color:#fff}
+.t4{background:#4f6a3d;color:#fff}
+
+.ridge-down{background:var(--cream);margin:-1px 0 -3px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;padding-bottom:40px}
+.nums strong{display:block;font-family:var(--display);font-weight:400;font-size:clamp(96px,11.8vw,170px);line-height:.88;color:var(--pine)}
+.nums span{display:block;font-family:var(--display);font-size:28px;line-height:1.05;letter-spacing:.04em;color:var(--gold-dk);max-width:240px;margin-top:6px}
+.edge{display:block;width:100%;height:clamp(70px,9.7vw,140px)}
+
+.programs{background:var(--pine);padding:60px 0 130px;color:var(--on-pine)}
+.programs h2 .b{color:var(--gold)}
+.programs .head p{color:var(--on-pine-mute)}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:80px;list-style:none}
+.prog li{display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:24px;padding:10px 10px 30px;box-shadow:0 22px 40px -10px rgba(0,0,0,.4);transition:transform .5s var(--bloom)}
+.prog li:nth-child(1){transform:rotate(-1.5deg)}.prog li:nth-child(2){transform:rotate(1.2deg)}.prog li:nth-child(3){transform:rotate(-1deg)}
+.prog li:hover{transform:rotate(0) translateY(-8px)}
+.prog img{width:100%;aspect-ratio:36/25;object-fit:cover;border-radius:16px}
+.prog .body{padding:18px 18px 0;flex:1;display:flex;flex-direction:column;gap:12px}
+.prog h3{font-family:var(--display);font-weight:400;font-size:46px;line-height:.95;text-transform:uppercase}
+.prog .meta{font-size:16px;font-weight:700;color:#4f6a3d}
+.prog .body>p{font-size:17px;line-height:1.5;color:var(--mute)}
+.prog ul{list-style:none;display:grid;gap:8px;font-size:16px}
+.prog ul li{display:block;background:none;box-shadow:none;padding:0 0 0 18px;position:relative;transform:none;border-radius:0}
+.prog ul li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--eden)}
+.prog .go{margin:auto 18px 0;padding-top:20px;align-self:flex-start}
+
+.story{padding:110px 0 120px}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.story h2{font-size:clamp(76px,10.4vw,150px)}
+.quote{font-size:30px;line-height:1.3;font-style:italic;font-weight:300;color:var(--pine);margin:30px 0 44px;max-width:540px}
+.tl{list-style:none;display:grid;gap:26px}
+.tl li{display:grid;grid-template-columns:130px 1fr;gap:20px;align-items:baseline}
+.tl b{font-family:var(--display);font-weight:400;font-size:64px;line-height:.9;color:var(--eden)}
+.tl li:last-child b{color:var(--gold-dk)}
+.tl p{font-size:18px;color:var(--mute)}
+.fact{margin-top:40px;font-size:17px;color:var(--mute);max-width:520px}
+.collage{position:relative;min-height:760px}
+.collage figure{position:absolute;padding:8px;background:var(--paper);border-radius:22px;box-shadow:0 22px 40px -10px rgba(0,0,0,.25)}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:15px}
+.collage .c1{width:92%;aspect-ratio:52/38;top:10px;right:0;transform:rotate(3deg)}
+.collage .c2{width:54%;aspect-ratio:30/38;top:390px;left:14%;transform:rotate(-5deg)}
+
+.call{background:var(--pine);color:var(--on-pine);padding:0 0 130px;overflow:hidden}
+.call-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}
+.call h2{font-size:clamp(64px,8vw,116px)}
+.call h2 .b{color:var(--gold)}
+.call p{font-size:22px;color:var(--on-pine-mute);margin:22px 0 30px;max-width:520px}
+.phones{display:flex;gap:40px;flex-wrap:wrap;margin-top:40px;list-style:none}
+.phones small{display:block;font-size:15px;color:var(--leaf);font-weight:600}
+.phones a{font-size:22px;font-weight:600;text-decoration:none}
+.mini{position:relative;height:460px}
+.mini img{position:absolute;left:50%;top:50%;width:260px;height:346px;object-fit:cover;border:8px solid #fff;border-radius:22px;box-shadow:0 22px 40px -8px rgba(0,0,0,.45)}
+.mini img:nth-child(1){transform:translate(-50%,-50%) translate(-90px,10px) rotate(-14deg)}
+.mini img:nth-child(2){transform:translate(-50%,-50%) translate(-20px,-6px) rotate(-4deg)}
+.mini img:nth-child(3){transform:translate(-50%,-50%) translate(60px,4px) rotate(8deg)}
+
+footer{background:var(--pine-2);color:#DCE3D3;padding:64px 0 28px;font-size:15px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.foot h4{font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:.04em;color:var(--gold);margin-bottom:8px}
+.foot p,.foot li{line-height:1.6}
+.foot ul{list-style:none}
+.foot a{text-decoration:none}
+.foot .tag{color:var(--on-pine-mute);margin-top:16px;max-width:300px}
+.legal{border-top:1px solid rgba(243,241,232,.14);margin-top:44px;padding-top:18px;font-size:13px;color:#9AA591}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+ .links{display:none}.nav .btn{margin-left:auto}
+ .row,.tiles,.nums{grid-template-columns:repeat(2,1fr)}
+ .prog{grid-template-columns:1fr;max-width:520px}
+ .head,.story-grid,.call-grid{grid-template-columns:1fr}
+ .head p{padding-top:0}
+ .collage{min-height:0;height:min(110vw,640px)}
+ .collage .c2{top:auto;bottom:0}
+ .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+ .hero-inner{grid-template-columns:1fr;padding-top:104px;align-content:start}
+ .stats{display:none}
+ .nav .wrap{gap:12px}.logo{width:164px;height:29px}.logo img{height:29px}.nav .btn{padding:9px 16px;font-size:14px}
+ .copy{padding-left:0}
+ .copy p{font-size:17px;margin:16px 0 20px}
+ .chapters{top:96px;transform:none;width:calc(100% - 48px)}.chap{align-self:start}
+ .chap h2{font-size:46px}.chap p{display:none}.chap .items{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}.chap .items li{font-size:14px;gap:8px}.chap .items li::before{width:12px}.chap .items li.now::before{width:24px}.card .tag{font-size:22px;left:16px;bottom:16px}
+ .hint,.dots{left:24px}
+ .row{gap:18px}
+ .pcard h3{font-size:25px}.pcard figcaption{padding:60px 14px 14px}.pcard figcaption p{font-size:14px}
+ .tiles{grid-template-columns:1fr}
+ .nums strong{font-size:96px}.nums span{font-size:22px}
+ .stay,.story{padding:80px 0}
+ .head p,.call p{font-size:19px}
+ .quote{font-size:24px}
+ .tl li{grid-template-columns:90px 1fr}.tl b{font-size:48px}
+ .mini{height:380px}.mini img{width:200px;height:266px}
+ .foot{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+ .chap,.pcard,.prog li{transition:none!important}.hint .arr{animation:none}
+}
+</style></head><body>
+
+<header class="story-hero" id="top">
+<div class="stage" id="stage">
+ <nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="logo" href="#" aria-label="Eden Valley Institute of Wellness, home"><img class="light" src="assets/logo-h-reverse.png" alt=""><img class="dark" src="assets/logo-h.png" alt=""></a>
+  <ul class="links"><li><a href="#programs">Your stay</a></li><li><a href="#programs">Programs</a></li><li><a href="#programs">The farm</a></li><li><a href="#story">Our story</a></li><li><a href="#call">Contact</a></li></ul>
+  <a class="btn" href="#programs">Apply online</a>
+ </div></nav>
+
+ <div class="panel" id="panel">
+  <div class="wrap hero-inner">
+   <ul class="stats"><li><b>Est. 1962</b> in a valley west of Loveland</li><li><b>550 acres</b> 200+ guests a year</li></ul>
+   <div class="copy">
+    <h1 class="display"><span>Restore</span><span>your health</span><span class="l3">in the quiet</span><span class="l4">of the valley</span></h1>
+    <p>A natural remedies wellness center and school, nestled in a quiet valley among the foothills of the Colorado Rockies.</p>
+    <a class="btn gold" href="#call">Book a discovery call</a>
+   </div>
+  </div>
+  <div class="ridges" aria-hidden="true">
+   <svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="#698653" d="M0 200V96L96 58L190 110L292 44L392 112L486 62L580 126L676 70L782 136L884 64L984 124L1076 56L1176 116L1266 48L1356 102L1440 66V200Z"/></svg>
+   <svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="#F3EEE1" d="M0 200V128L90 88L180 138L280 78L380 143L470 93L560 158L650 103L760 168L860 98L960 158L1050 88L1150 148L1240 80L1330 136L1440 93V200Z"/></svg>
+  </div>
+ </div>
+
+ <div class="chapters">
+  <div class="chap"><h2 class="display">The lifestyle<br><span class="b">center</span></h2><p>Hydrotherapy, massage and hyperbaric oxygen throughout your stay, all following a doctor’s plan for your needs.</p><ol class="items"><li data-i="0">Hydrotherapy treatment</li><li data-i="1">Doctor consultation</li><li data-i="2">Hyperbaric oxygen</li><li data-i="3">Plant-based meals</li><li data-i="4">Massage therapy</li><li data-i="5">Exercise and outings</li><li data-i="6">8-week aftercare</li></ol></div>
+  <div class="chap"><h2 class="display">Agriculture<br><span class="b">on the farm</span></h2><p>Hands-on training in organic agriculture and farm management at Eden Valley Farm.</p><ol class="items"><li data-i="7">Organic greenhouse</li><li data-i="8">Eden Valley Farm</li><li data-i="9">Fields and campus from above</li></ol></div>
+  <div class="chap"><h2 class="display">Medical missionary<br><span class="b">training</span></h2><p>For more than 60 years, Eden Valley has offered natural health education, from daily health lectures to a 6-month missionary training course.</p><ol class="items"><li data-i="10">Daily health lectures</li><li data-i="11">Training graduates</li><li data-i="12">Life on campus</li></ol></div>
+  <div class="chap"><h2 class="display">Lives<br><span class="b">transformed</span></h2><p>Our mission is to see lives transformed by God’s principles of education and healing.</p><a class="link" href="#story">Read our story →</a></div>
+ </div>
+ <ol class="dots" aria-hidden="true"><li><i></i></li><li><i></i></li><li><i></i></li></ol>
+
+ <div class="centre" id="centre" aria-hidden="true"><strong class="display">550</strong><span>ACRES OF VALLEY</span><small>Loveland, Colorado</small></div>
+
+ <!-- cards in the order they arrive; the last in the list sits on top of the pile -->
+ <div class="cards" id="cards" aria-hidden="true">
+  <div class="card" data-i="12" data-ch="2"><img src="assets/circle/card/chapel.jpg" alt="" decoding="async"><span class="tag">Life on campus</span></div>
+  <div class="card" data-i="11" data-ch="2"><img src="assets/circle/card/graduate.jpg" alt="" decoding="async"><span class="tag">Training graduates</span></div>
+  <div class="card" data-i="10" data-ch="2"><img src="assets/circle/card/lecture.jpg" alt="" decoding="async"><span class="tag">Daily health lectures</span></div>
+  <div class="card" data-i="9" data-ch="1"><img src="assets/circle/card/campus.jpg" alt="" decoding="async"><span class="tag">Fields and campus from above</span></div>
+  <div class="card" data-i="8" data-ch="1"><img src="assets/circle/card/valley.jpg" alt="" decoding="async"><span class="tag">Eden Valley Farm</span></div>
+  <div class="card" data-i="7" data-ch="1"><img src="assets/circle/card/greenhouse.jpg" alt="" decoding="async"><span class="tag">Organic greenhouse</span></div>
+  <div class="card" data-i="6" data-ch="0"><img src="assets/circle/card/aftercare.jpg" alt="" decoding="async"><span class="tag">8-week aftercare</span></div>
+  <div class="card" data-i="5" data-ch="0"><img src="assets/circle/card/outings.jpg" alt="" decoding="async"><span class="tag">Exercise and outings</span></div>
+  <div class="card" data-i="4" data-ch="0"><img src="assets/circle/card/massage.jpg" alt="" decoding="async"><span class="tag">Massage therapy</span></div>
+  <div class="card" data-i="3" data-ch="0"><img src="assets/circle/card/meals.jpg" alt="" decoding="async"><span class="tag">Plant-based meals</span></div>
+  <div class="card" data-i="2" data-ch="0"><img src="assets/circle/card/hyperbaric.jpg" alt="" decoding="async"><span class="tag">Hyperbaric oxygen</span></div>
+  <div class="card" data-i="1" data-ch="0"><img src="assets/circle/card/consult.jpg" alt="" decoding="async"><span class="tag">Doctor consultation</span></div>
+  <div class="card" data-i="0" data-ch="0"><img src="assets/circle/card/hydro.jpg" alt="" fetchpriority="high" decoding="async"><span class="tag">Hydrotherapy treatment</span></div>
+ </div>
+ <p class="hint">Scroll to open the valley <span class="arr" aria-hidden="true">↓</span></p>
+</div>
+</header>
+
+<main>
+ <div class="ridge-down" aria-hidden="true"><svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none"><path fill="#26371F" d="M0 140V72L110 34L210 92L330 22L450 82L560 42L680 104L800 26L920 88L1040 36L1150 98L1260 30L1360 84L1440 52V140Z"/></svg></div>
+
+ <section class="programs" id="programs"><div class="wrap">
+  <div class="head">
+   <h2 class="display">Three ways<br><span class="b">to grow.</span></h2>
+   <p>For more than 60 years, Eden Valley has offered natural health education, from daily health lectures to a 6-month missionary training course.</p>
+  </div>
+  <ul class="prog">
+   <li><img src="assets/circle/room.jpg" alt="A guest room on campus" loading="lazy"><div class="body"><h3>Wellness Programs</h3><span class="meta">Live-in · 14 days</span><p>An immersive 14-day program addressing lifestyle diseases through education and natural therapies.</p>
+    <ul><li>Plant-based meals and two-day juice fasts</li><li>Hydrotherapy, massage and hyperbaric oxygen</li><li>Doctor consultation and daily health lectures</li><li>Eight weeks of aftercare back home</li></ul></div><a class="btn pine go" href="#call">Apply online</a></li>
+   <li><img src="assets/circle/greenhouse.jpg" alt="Rows of plants in the Eden Valley Farm greenhouse" loading="lazy"><div class="body"><h3>Agricultural Programs</h3><span class="meta">Eden Valley Farm</span><p>Hands-on training in organic agriculture and farm management at Eden Valley Farm.</p>
+    <ul><li>Farm Soil Science Class, online at your own pace</li><li>Adner’s Secrets of Success Gardener’s Course, online</li></ul></div><a class="btn pine go" href="#call">Visit the farm</a></li>
+   <li><img src="assets/circle/lecture.jpg" alt="Students at a health lecture" loading="lazy"><div class="body"><h3>Medical Missionary Evangelism Training</h3><span class="meta">6-month course</span><p>A 6-month course combining natural remedies with evangelism.</p>
+    <ul><li>Natural remedies, learned hands-on</li><li>Training to share health and faith</li></ul></div><a class="btn pine go" href="#call">Apply</a></li>
+  </ul>
+ </div></section>
+
+ <section class="story" id="story"><div class="wrap story-grid">
+  <div>
+   <h2 class="display">Our story</h2>
+   <blockquote class="quote">“Our mission is to see lives transformed by God’s principles of education and healing.”</blockquote>
+   <ol class="tl">
+    <li><b>1961</b><p>Harold &amp; Effie Grosboll and Pete &amp; Ann Borris set out to start a self-supporting ministry.</p></li>
+    <li><b>1962</b><p>Eden Valley is incorporated in a valley west of Loveland already called “Eden Valley.”</p></li>
+    <li><b>1982</b><p>The lifestyle center opens for people in health crisis.</p></li>
+    <li><b>Today</b><p>Wellness, farm, missionary school and market, with ministries in many countries.</p></li>
+   </ol>
+   <p class="fact">More than 200 guests come each year to our 550 acres in the valley, and the work now reaches 5+ locations worldwide.</p>
+  </div>
+  <div class="collage">
+   <figure class="c1"><img src="assets/circle/campus.jpg" alt="The Eden Valley campus from the air" loading="lazy"></figure>
+   <figure class="c2"><img src="assets/circle/chapel.jpg" alt="The chapel in winter sun" loading="lazy"></figure>
+  </div>
+ </div></section>
+
+ <section class="call" id="call">
+  <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1);margin-bottom:60px"><path fill="#F3EEE1" d="M0 140V72L110 34L210 92L330 22L450 82L560 42L680 104L800 26L920 88L1040 36L1150 98L1260 30L1360 84L1440 52V140Z"/></svg>
+  <div class="wrap call-grid">
+   <div>
+    <h2 class="display">Book a<br><span class="b">discovery call</span></h2>
+    <p>Talk with our team about your health and find the right program for you.</p>
+    <a class="btn gold" href="#">Request my call</a>
+    <ul class="phones">
+     <li><small>Lifestyle Center</small><a href="tel:+19706697730">(970) 669-7730</a></li>
+     <li><small>Office</small><a href="tel:+19706671770">(970) 667-1770</a></li>
+     <li><small>Email</small><a href="mailto:office@eden-valley.org">office@eden-valley.org</a></li>
+    </ul>
+   </div>
+   <div class="mini" aria-hidden="true"><img src="assets/circle/meals.jpg" alt="" loading="lazy"><img src="assets/circle/chapel.jpg" alt="" loading="lazy"><img src="assets/circle/valley.jpg" alt="" loading="lazy"></div>
+  </div>
+ </section>
+</main>
+
+<footer><div class="wrap">
+ <div class="foot">
+  <div><img src="assets/logo-h-reverse.png" alt="Eden Valley Institute of Wellness" style="height:35px;width:auto"><p class="tag">A supporting ministry of Seventh-day Adventist laypeople.</p></div>
+  <div><h4>Visit</h4><p>9325 World Mission Dr.<br>Loveland, CO 80538<br>Mon–Thu 8am–5pm<br>Fri 8am–1pm</p></div>
+  <div><h4>Contact</h4><p>Office (970) 667-1770<br>Lifestyle Center (970) 669-7730<br>office@eden-valley.org</p></div>
+  <div><h4>Explore</h4><ul><li><a href="#programs">Your stay</a></li><li><a href="#programs">Programs</a></li><li><a href="#story">Our story</a></li><li><a href="#">Eden Market</a></li><li><a href="#">Donate</a></li></ul></div>
+ </div>
+ <p class="legal">© 2026 Eden Valley Institute of Wellness · Design concept (The Circle), not the live site</p>
+</div></footer>
+
+<script>
+(()=>{
+const hero=document.getElementById('top'),stage=document.getElementById('stage'),panel=document.getElementById('panel'),centre=document.getElementById('centre');
+const cards=[...document.querySelectorAll('#cards .card')].sort((a,b)=>a.dataset.i-b.dataset.i),chaps=[...document.querySelectorAll('.chap')],dots=[...document.querySelectorAll('.dots i')];
+const lis=[...document.querySelectorAll('.chap .items li')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]still/.test(location.search);
+const N=cards.length;
+// story: intro lifts the green panel, then each photo gets its own step (fly in, hold big with its name, settle on the ring), then the full circle
+const INTRO=.07,S0=.09,S1=.9,STEP=(S1-S0)/N,FULL=.92;
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=t=>t*t*(3-2*t),lerp=(a,b,t)=>a+(b-a)*t,mix=(a,b,t)=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),r:lerp(a.r,b.r,t),s:lerp(a.s,b.s,t)});
+const TILT=[-6,4,-2,7,-4,3,-7,5,0,-3,6,-5,2];
+cards.forEach((c,i)=>{c.i=i;c.ch=+c.dataset.ch;c.seat=i*360/N});
+const chStart=[0,1,2].map(ch=>cards.findIndex(c=>c.ch===ch)),chEnd=[0,1,2].map(ch=>cards.findLastIndex(c=>c.ch===ch));
+let G={},p=0,pv=-1,raf=0;
+function geo(){
+ const W=stage.clientWidth,H=stage.clientHeight,m=W<760;
+ if(m){const k=W/760;G={W,H,m,k,cx:W/2,cy:H*.63,R:270*k,cs:.42*k,big:1.02*k*1.25,fs:Math.min(1,W/560)};}
+ else{const k=Math.min(W/1440,H/900)*.96;G={W,H,m,k,cx:W/2+150*k,cy:84+(H-84)/2+6*k,R:300*k,cs:.46*k,big:1.22*k,fs:Math.min(W/1440,H/900)};}
+ centre.style.left=G.cx+'px';centre.style.top=G.cy+'px';centre.style.setProperty('--k',G.k*(G.m?1.1:1));
+}
+function fan(i){const j=N-1-i;
+ if(G.m){const s=G.fs;return{x:G.W/2-40*s+j*11*s,y:G.H-250*s-j*4*s,r:-28+j*3.9,s:.74*s};}
+ const s=G.fs,ox=Math.max(0,(G.W-1440*s)/2);return{x:ox+(320+j*15)*s,y:(540-j*4)*s+(G.H-900*s)*.5,r:-31+j*3.4,s};}
+function pile(i){return{x:G.cx+((i%3)-1)*5*G.k,y:G.cy+(((i+1)%3)-1)*5*G.k,r:TILT[i%TILT.length],s:G.cs*1.25};}
+function spot(){return{x:G.cx,y:G.cy,r:0,s:G.big}}
+function seat(c){const a=c.seat*Math.PI/180;return{x:G.cx+G.R*Math.sin(a),y:G.cy-G.R*Math.cos(a),r:(c.seat<=90||c.seat>=270)?c.seat:c.seat-180,s:G.cs};}
+function put(c,o){c.style.transform=`translate(${o.x-150}px,${o.y-200}px) rotate(${o.r}deg) scale(${o.s})`}
+function render(v){
+ const t0=ease(clamp(v/INTRO));
+ panel.style.transform=`translateY(${-t0*104}%)`;
+ stage.classList.toggle('lifted',t0>.5);
+ let cur=-1;
+ cards.forEach((c,i)=>{
+  const start=pile(i),a=mix(fan(i),start,t0),u=(v-(S0+i*STEP))/STEP; // u: 0..1 across this photo's step
+  let o,z=i,sp=false;
+  if(u<=0)o=a;
+  else if(u<.32){o=mix(a,spot(),ease(u/.32));z=40;}
+  else if(u<.7){const h=(u-.32)/.38;o={...spot(),s:G.big*(1+.03*Math.sin(Math.PI*h))};z=40;sp=true;}
+  else if(u<1.08){o=mix(spot(),seat(c),ease(clamp((u-.7)/.38)));z=30;}
+  else{o=seat(c);z=20;}
+  if(u>0&&u<1)cur=i;
+  put(c,o);c.style.zIndex=z;c.classList.toggle('spot',sp);
+ });
+ const curCh=cur>=0?cards[cur].ch:(v>=FULL?3:v<S0?-1:cards[Math.min(N-1,Math.max(0,Math.floor((v-S0)/STEP)))].ch);
+ chaps.forEach((el,i)=>el.classList.toggle('on',i===curCh&&t0>.6));
+ lis.forEach(li=>{const i=+li.dataset.i,u=(v-(S0+i*STEP))/STEP;li.classList.toggle('now',u>0&&u<1);li.classList.toggle('seen',u>=1)});
+ dots.forEach((d,ch)=>d.style.transform=`scaleX(${clamp((v-(S0+chStart[ch]*STEP))/((chEnd[ch]-chStart[ch]+1)*STEP))})`);
+ centre.style.opacity=clamp((v-(S1-.01))/.04);
+}
+function measure(){const r=hero.getBoundingClientRect(),span=r.height-innerHeight;p=clamp(-r.top/span)}
+function tick(){
+ pv=(reduce||pv<0)?p:pv+(p-pv)*.14;
+ if(Math.abs(p-pv)<.0003)pv=p;
+ render(pv);
+ raf=pv!==p?requestAnimationFrame(tick):0;
+}
+function kick(){measure();if(reduce){pv=p;render(p);return}if(!raf)raf=requestAnimationFrame(tick)}
+addEventListener('scroll',kick,{passive:true});
+addEventListener('resize',()=>{geo();pv=-1;kick()});
+geo();measure();
+if(!reduce&&p===0){cards.forEach((c,i)=>{put(c,{...fan(0),r:0});c.style.transition='transform 1.2s cubic-bezier(.34,-.01,.14,1) '+(N-1-i)*45+'ms'});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{render(0);setTimeout(()=>cards.forEach(c=>c.style.transition=''),1800)}));pv=0;}
+else{pv=-1;kick();}
+})();
+</script>
+</body></html>
